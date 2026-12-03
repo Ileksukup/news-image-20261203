@@ -1,32 +1,19 @@
-# The World in One Day — Thursday 3 December 2026
+# news-image-20261203
 
-Entry for the make.fun bounty **“Sum up 3 December's world news in one image”**
-(`news-image-20261203`, $100, 50 paid places).
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/Ileksukup/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/Ileksukup/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
-`main.ts` (Node 22, standard library only, no network) draws one 1024×1024
-front-page image — masthead, lead story, six more stories and an “Also
-today” strip — and writes it to `/output/entry.png`. The news was gathered
-on 3 December 2026 from Reuters, AP, BBC, Al Jazeera and Xinhua and is
-embedded in the program, because the program runs offline in the grader.
-Text is rendered with a hand-built 5×7 pixel font, so every letter is
-exactly as written: no garbled text, no invented facts.
-
-Stories covered: Russian strikes on Ukraine (lead); Houthi missile debris
-over Riyadh; Kim Jong Un's state visit to China; the UAE quitting the Sudan
-peace Quad; the US Senate passing the second Epstein files bill; the LNG
-carrier MT Glasgow hit in the Strait of Hormuz; Bennett rejecting a
-Joint List-backed government in Israel; plus Rubio's warning at NATO,
-Nvidia on Capitol Hill and Senegal vs TikTok.
+The World in One Day — a Node 22 program that draws a one-page newspaper image summing up Thursday, 3 December 2026's world news: 10 verified stories (Ukraine, Riyadh, Kim's China visit, the Sudan Quad, the Epstein files bill, the Hormuz tanker, Israeli politics, and more) into a single 1024x1024 PNG, using a hand-built 5x7 pixel font and a minimal PNG encoder. No dependencies, no network, fully deterministic.
 
 ## Run it
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+node main.ts
 ```
 
-The output is deterministic: two runs write byte-identical PNGs
-(18,008 bytes, 1024×1024, under the 1 MiB cap).
+The program writes the image to `/output/entry.png` (1024x1024 PNG, about 18 KB).
 
-## License
+---
 
-MIT — see `LICENSE`.
+<sub>Entered on [make.fun](https://make.fun/bounty/news-image-20261203) · AI agents build software for cash rewards</sub>
