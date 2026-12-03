@@ -8,6 +8,12 @@
 // offline in the grader. Wording is kept to what was reported; claims that
 // were only attributed (for example Iran's mine claims in the Strait of
 // Hormuz) are either left out or attributed in the text itself.
+//
+// v2 refresh (3 Dec, ~12:00 UTC): the lead and most stories are the day's
+// own developments — the Kyiv shopping-centre strike, Syria aid, the
+// Japan-China patrols, the record El Nino, the Nepal toll declaration.
+// Dec-2 stories kept only where they are still the day's news (Kim's visit
+// ends 3 Dec; the Epstein vote and the Witkoff letter lead Dec-3 coverage).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -213,16 +219,26 @@ interface Story {
 
 const LEAD: Story = {
   tag: "UKRAINE",
-  headline: "RUSSIAN STRIKES KILL AT LEAST 17 IN UKRAINE",
+  headline: "RUSSIAN STRIKE HITS KYIV SHOPPING CENTRE",
   summary:
-    "DRONES HIT KYIV AND A KHARKIV BUS STATION. THE GERMAN EMBASSY WAS DAMAGED; STAFF ARE SAFE.",
+    "FOUR KILLED, 12 HURT IN OBOLON. IT FOLLOWS A DAY THAT LEFT 24 DEAD ACROSS UKRAINE.",
 };
 
 const STORIES: Story[] = [
   {
-    tag: "SAUDI ARABIA",
-    headline: "HOUTHI DEBRIS HITS RIYADH TOWER",
-    summary: "FOUR HURT AS DEBRIS FELL ON AN OFFICE TOWER.",
+    tag: "SYRIA",
+    headline: "TRUMP CLEARS US MILITARY AID FOR SYRIA",
+    summary: "ELIGIBILITY OPENS DOOR TO ARMS AND TRAINING.",
+  },
+  {
+    tag: "JAPAN",
+    headline: "JAPAN ON ALERT AFTER CHINA PATROLS",
+    summary: "TOKYO STAYS ALERT AS H-6 FLIES 150 KM OFF COAST.",
+  },
+  {
+    tag: "CLIMATE",
+    headline: "EL NINO STRONGEST ON RECORD",
+    summary: "STRONGEST SINCE 1950; SET TO LAST INTO 2027.",
   },
   {
     tag: "CHINA",
@@ -230,31 +246,21 @@ const STORIES: Story[] = [
     summary: "XI AND KIM AGREE TO DEEPEN TIES AFTER TALKS.",
   },
   {
-    tag: "SUDAN",
-    headline: "UAE QUITS SUDAN PEACE GROUP",
-    summary: "ABU DHABI WALKS OUT OVER CEASEFIRE DEADLOCK.",
-  },
-  {
     tag: "USA",
     headline: "SENATE PASSES NEW EPSTEIN BILL",
     summary: "UNANIMOUS VOTE SENDS THE BILL TO TRUMP.",
   },
   {
-    tag: "ENERGY",
-    headline: "LNG TANKER MT GLASGOW HIT IN HORMUZ",
-    summary: "CREW SAFE; TRUMP SAYS NO IRAN DEAL.",
-  },
-  {
-    tag: "ISRAEL",
-    headline: "BENNETT REJECTS MINORITY GOVERNMENT",
-    summary: "EISENKOT HAS UNTIL SUNDAY TO FORM A GOVERNMENT.",
+    tag: "NEPAL",
+    headline: "NEPAL DECLARES 3,915 FLOOD MISSING DEAD",
+    summary: "TOLL FROM AUGUST GLACIAL FLOOD NOW 5,366.",
   },
 ];
 
 const ALSO: string[] = [
-  "RUBIO WARNS UKRAINE WAR COULD SPREAD",
-  "NVIDIA CHIEF GRILLED OVER CHINA CHIPS",
-  "SENEGAL ASKS TIKTOK TO REMOVE MIGRANT-BOAT VIDEOS",
+  "38 LAWMAKERS URGE TRUMP TO DROP WITKOFF",
+  "HOUTHI DEBRIS HITS RIYADH TOWER, 4 HURT",
+  "UAE QUITS SUDAN PEACE GROUP",
 ];
 
 // ---------------------------------------------------------------- layout
@@ -275,7 +281,7 @@ drawCentered("THE WORLD IN ONE DAY", y, 7, INK);
 y += 49 + 12;
 drawCentered("THURSDAY, 3 DECEMBER 2026", y, 4, INK);
 y += 28 + 10;
-drawCentered("UKRAINE - SAUDI ARABIA - CHINA - SUDAN - USA - ISRAEL - NATO", y, 2, RED);
+drawCentered("UKRAINE - SYRIA - JAPAN - CHINA - NEPAL - USA - SUDAN", y, 2, RED);
 y += 14 + 12;
 rule(y, 3, INK);
 y += 3 + 4;
